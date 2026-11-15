@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08",
+  "generatedAt": "2026-11-15",
   "orgProfile": {
     "login": "TheDevOpsHub",
     "name": "TheDevOpsHub",
@@ -224,7 +224,7 @@
       "name": "devops-basics",
       "owner": "tungbq",
       "description": "🚀 Practical and document place for DevOps toolchain",
-      "stars": 1875,
+      "stars": 1874,
       "forks": 214,
       "language": "Shell",
       "topics": [
@@ -250,7 +250,7 @@
         "terraform"
       ],
       "htmlUrl": "https://github.com/tungbq/devops-basics",
-      "pushedAt": "2026-09-13T05:21:08Z",
+      "pushedAt": "2026-11-12T05:03:21Z",
       "archived": false
     },
     "devops-practice": {
