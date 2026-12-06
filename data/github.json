@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-12-06",
   "orgProfile": {
     "login": "TheDevOpsHub",
     "name": "TheDevOpsHub",
@@ -224,7 +224,7 @@
       "name": "devops-basics",
       "owner": "tungbq",
       "description": "🚀 Practical and document place for DevOps toolchain",
-      "stars": 1874,
+      "stars": 1875,
       "forks": 215,
       "language": "Shell",
       "topics": [
@@ -277,8 +277,8 @@
       "name": "devops-project",
       "owner": "tungbq",
       "description": "Collection of DevOps projects to level up your DevOps skills",
-      "stars": 103,
-      "forks": 51,
+      "stars": 104,
+      "forks": 50,
       "language": "HCL",
       "topics": [
         "aws",
