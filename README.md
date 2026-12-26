@@ -30,7 +30,7 @@ range of DevOps tools and clouds.
 
 - Owner and maintainer: [@tungbq](https://github.com/tungbq) (Tung Leo)
 - GitHub: [github.com/thedevopshub](https://github.com/thedevopshub)
-- Website: moving to `hub.tungbq.dev`
+- Website: moving to `devopshub.tungbq.dev`
 
 ## Projects 🔖
 

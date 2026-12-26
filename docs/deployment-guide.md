@@ -81,7 +81,7 @@ gh api repos/TheDevOpsHub/about/pages --jq '{build_type, cname, https_enforced}'
 
 After any merge to `main`, verify against the live domain:
 
-- `https://hub.tungbq.dev/` and all four routes (`/`, `/projects/`, `/learning-paths/`,
+- `https://devopshub.tungbq.dev/` and all four routes (`/`, `/projects/`, `/learning-paths/`,
   `/about/`) load over HTTPS with no mixed content
 - `_next/` static assets return 200
 - Google Analytics (`G-42PBMZ1BRC`) registers a pageview
@@ -92,9 +92,9 @@ Quick pass:
 
 ```bash
 for r in "" projects/ learning-paths/ about/ sitemap.xml robots.txt; do
-  echo "$(curl -s -o /dev/null -w '%{http_code}' https://hub.tungbq.dev/$r)  /$r"
+  echo "$(curl -s -o /dev/null -w '%{http_code}' https://devopshub.tungbq.dev/$r)  /$r"
 done
-curl -s https://hub.tungbq.dev/ | grep -cE 'probely-verification|insight-app-sec|G-42PBMZ1BRC'
+curl -s https://devopshub.tungbq.dev/ | grep -cE 'probely-verification|insight-app-sec|G-42PBMZ1BRC'
 ```
 
 `index.html` is still in the tree as a content fallback. It is harmless (the workflow serves
