@@ -1,4 +1,4 @@
-import { ExternalLink, Mail } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { devOpsHub } from "@/content/devops-hub";
 
 export function ExploreCtaSection() {
@@ -31,13 +31,6 @@ export function ExploreCtaSection() {
           >
             All repositories
             <span className="sr-only"> (opens in new tab)</span>
-          </a>
-          <a
-            href={`mailto:${devOpsHub.contact.email}`}
-            className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface hover:shadow-md"
-          >
-            <Mail aria-hidden="true" className="h-4 w-4" />
-            {devOpsHub.contact.email}
           </a>
         </div>
       </div>

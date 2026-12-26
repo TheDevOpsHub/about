@@ -96,12 +96,15 @@ export default function AboutPage() {
       <section aria-labelledby="contact-heading" className="flex flex-col gap-3">
         <SectionHeading eyebrow="Contact" title="Say hello" />
         <p className="text-muted">
-          Reach out at{" "}
+          Open an issue on any repository, or find the maintainer at{" "}
           <a
-            href={`mailto:${devOpsHub.contact.email}`}
+            href={devOpsHub.maintainer.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-medium text-accent hover:underline"
           >
-            {devOpsHub.contact.email}
+            @{devOpsHub.maintainer.handle}
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
           .
         </p>

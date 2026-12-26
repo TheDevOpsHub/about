@@ -70,7 +70,7 @@ Paths are flat lists of steps, not a prerequisite graph. If a real DAG is wanted
 3. `path-steps.tsx` — `<ol>` with step number, linked repo title, the `why` line, and live stars from the resolved project. Optional steps marked as such.
 4. `path-card.tsx` — title, level badge, summary, outcomes list, step count, estimated scope.
 5. `app/learning-paths/page.tsx` — intro explaining what a path is, then paths grouped by level; route metadata + canonical.
-6. `app/about/page.tsx` — sections: what TheDevOpsHub is, mission/philosophy, what's inside (links to `/projects`, `/learning-paths`), maintainer `@tungbq` with links, how to contribute (issues/PRs/starring), contact `info@thedevopshub.org`. Route metadata + canonical.
+6. `app/about/page.tsx` — sections: what TheDevOpsHub is, mission/philosophy, what's inside (links to `/projects`, `/learning-paths`), maintainer `@tungbq` with links, how to contribute (issues/PRs/starring), contact `<contact-email>`. Route metadata + canonical.
 7. Confirm both routes are in `lib/nav-links.ts` (from Phase 3) so nav, footer, and sitemap pick them up automatically.
 
 ## Success Criteria

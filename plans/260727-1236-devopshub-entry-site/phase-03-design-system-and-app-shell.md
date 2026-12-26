@@ -75,7 +75,7 @@ Active-route detection uses `usePathname()`, so `main-nav`/`mobile-nav` are clie
 5. `main-nav.tsx` — desktop links, `aria-current="page"` on the active route, underline/indicator treatment.
 6. `mobile-nav.tsx` — button + disclosure panel, `aria-expanded`, `aria-controls`, focus moves into the panel on open and back to the trigger on close, Escape closes, body scroll locked while open.
 7. `site-header.tsx` — sticky, logo (`public/logo.png` via `next/image`, explicit width/height), nav, theme toggle. Sticky header must not cover anchor targets: add `scroll-margin-top` to headings.
-8. `site-footer.tsx` — org GitHub, all-repos link, maintainer `@tungbq`, `info@thedevopshub.org`, license/attribution.
+8. `site-footer.tsx` — org GitHub, all-repos link, maintainer `@tungbq`, `<contact-email>`, license/attribution.
 9. `ui/` primitives: `badge`, `stat`, `card`, `section-heading`, `reveal-on-scroll`.
 10. `seo/organization-json-ld.tsx` — `Organization` JSON-LD (name, url, logo, sameAs, contact).
 11. Wire it all into `app/layout.tsx`; verify both themes at 320px, 768px, 1440px.
