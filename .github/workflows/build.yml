@@ -1,4 +1,5 @@
-name: Deploy to GitHub Pages
+# Checks the build and refreshes the data cache. tungbq/devops-hub publishes the site.
+name: Build and refresh data
 
 on:
   push:
@@ -9,11 +10,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: build
   cancel-in-progress: false
 
 jobs:
@@ -39,11 +38,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
-
       - name: Commit refreshed data (scheduled runs only)
         if: github.event_name == 'schedule'
         run: |
@@ -51,14 +45,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/github.json
           git diff --staged --quiet || (git commit -m "chore: refresh github data" && git push)
-
-  deploy:
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

@@ -38,57 +38,26 @@ curated `tungbq` repos (individually, by name), merges them against
   `content/projects.ts`.
 - A transient failure (network, 5xx, rate limit) falls back to the committed
   `data/github.json` and the build continues with a warning.
-- `.github/workflows/deploy.yml` runs the fetch nightly (`schedule`, `0 5 * * *` UTC) and
+- `.github/workflows/build.yml` runs the fetch weekly (`schedule`, `0 5 * * 0` UTC) and
   commits the refreshed `data/github.json` if it changed.
 
-## Deploy pipeline
+## Publishing
 
-`.github/workflows/deploy.yml`:
+This repository does not publish the site. [`tungbq/devops-hub`](https://github.com/tungbq/devops-hub)
+checks out `main`, runs the tests and the build, and publishes to
+https://devopshub.tungbq.dev with GitHub Pages. It runs daily; to publish a merge right away,
+run its *Publish devopshub.tungbq.dev* workflow.
 
-1. `push` to `main`, the nightly `schedule`, or manual `workflow_dispatch` triggers the
-   `build` job.
-2. `npm ci && npm run build` (fetches live data, then `next build` with `output: "export"`).
-3. The `out/` directory uploads as a Pages artifact.
-4. On `schedule` runs only, a refreshed `data/github.json` is committed and pushed back.
-5. The `deploy` job publishes the artifact to the `github-pages` environment.
+The publisher lives there because `tungbq.dev` is verified on a personal account, so this
+organization's repositories cannot use its subdomains on GitHub Pages. DNS is a `CNAME` at
+Cloudflare, DNS only, and GitHub issues the certificate.
 
-## How the domain is actually served
-
-```
-visitor → Cloudflare (TLS terminates here) → GitHub Pages (origin) → out/ from the workflow
-```
-
-Two things follow from this, both of which are easy to get wrong:
-
-1. **Pages source is already `GitHub Actions`** (`build_type: workflow`). There is no
-   branch-based fallback in play. **Any merge to `main` deploys straight to the live
-   domain** -- there is no staging step and no intermediate gate. Treat a merge as a
-   production release.
-2. **GitHub's *Enforce HTTPS* checkbox cannot be used here.** DNS points at Cloudflare, not
-   at GitHub's IPs, so GitHub never provisions a certificate for the domain and the setting
-   fails with `The certificate does not exist yet`. The HTTP→HTTPS redirect lives in
-   **Cloudflare → SSL/TLS → Edge Certificates → Always Use HTTPS**. Also confirm
-   **SSL/TLS → Overview** is set to *Full* (or *Full (strict)*), not *Flexible* -- Flexible
-   leaves the Cloudflare→origin hop unencrypted while still showing visitors a padlock.
-
-You can check the current state with:
-
-```bash
-gh api repos/TheDevOpsHub/about/pages --jq '{build_type, cname, https_enforced}'
-```
+`.github/workflows/build.yml` here builds every push to `main`, so a broken change shows up
+before the publisher picks it up.
 
 ## Verifying a release
 
-After any merge to `main`, verify against the live domain:
-
-- `https://devopshub.tungbq.dev/` and all four routes (`/`, `/projects/`, `/learning-paths/`,
-  `/about/`) load over HTTPS with no mixed content
-- `_next/` static assets return 200
-- Google Analytics (`G-42PBMZ1BRC`) registers a pageview
-- Both DAST verification metas (`insight-app-sec-validation`,
-  `probely-verification` x2) are present in the served HTML
-
-Quick pass:
+After publishing:
 
 ```bash
 for r in "" projects/ learning-paths/ about/ sitemap.xml robots.txt; do
@@ -97,22 +66,17 @@ done
 curl -s https://devopshub.tungbq.dev/ | grep -cE 'probely-verification|insight-app-sec|G-42PBMZ1BRC'
 ```
 
-`index.html` is still in the tree as a content fallback. It is harmless (the workflow serves
+Also check that Google Analytics (`G-42PBMZ1BRC`) registers a pageview.
+
+`index.html` is still in the tree as a content fallback. It is harmless (the publisher serves
 `out/`, not the repo root) and can be deleted whenever there is confidence in the new site.
-The previous domain is retired: the custom domain for a new one is set in the Pages settings.
 
 ## Rollback
 
-Because Pages deploys from the workflow, rollback is a git operation, **not** a settings
-flip:
-
 ```bash
-git revert -m 1 <merge-commit>   # or: git revert <squash-commit>
-git push origin main             # workflow redeploys the previous out/
+git revert <squash-commit>
+git push origin main   # then run the publish workflow in tungbq/devops-hub
 ```
 
-Expect roughly a minute for the workflow, plus Cloudflare's edge cache (`max-age=600`) to
-turn over -- purge the Cloudflare cache if the old content needs to appear immediately.
-
-Reverting to the pre-Next.js page specifically means reverting the PR #14 squash commit,
-which restores `index.html` as the site root.
+To go back to the pre-Next.js page, revert the PR #14 squash commit, which restores
+`index.html` as the site root.
