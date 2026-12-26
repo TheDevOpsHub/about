@@ -17,7 +17,7 @@ Stand up the Next.js 16 + Tailwind v4 project and the GitHub Actions Pages deplo
 
 **Functional**
 - `npm run build` produces a static `out/` with no server runtime
-- `out/CNAME` contains `thedevopshub.org`
+- `out/CNAME` contains `<hub-domain>`
 - Built HTML contains the GA tag, the Insight meta, and **both** Probely metas
 - Actions workflow builds and deploys `out/` to Pages on push to `main`
 
@@ -33,7 +33,7 @@ about/
 ├─ .github/workflows/deploy.yml   build → upload-pages-artifact → deploy-pages
 ├─ .nvmrc                         22
 ├─ public/
-│  ├─ CNAME                       thedevopshub.org  (verbatim copy of repo-root CNAME)
+│  ├─ CNAME                       <hub-domain>  (verbatim copy of repo-root CNAME)
 │  └─ logo.png                    moved from assets/logo.png
 ├─ app/{layout,page,globals.css}
 ├─ next.config.ts                 output: "export", trailingSlash: true, images.unoptimized
@@ -76,7 +76,7 @@ Do not collapse the two Probely tags into one — they are separate scanner regi
 2. Write `.nvmrc` with `22`.
 3. `next.config.ts`: `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true, remotePatterns: [{ hostname: "avatars.githubusercontent.com" }] }`. **No `basePath`/`assetPrefix`** — this is the divergence from dohsites.
 4. `.gitignore`: `node_modules`, `.next`, `out`, `*.tsbuildinfo`, `.env*`.
-5. `lib/site-config.ts` — name, title, description, `url: "https://thedevopshub.org"`, keywords, socials (GitHub org `https://github.com/thedevopshub`, maintainer `https://github.com/tungbq`, email `info@thedevopshub.org`).
+5. `lib/site-config.ts` — name, title, description, `url: "https://<hub-domain>"`, keywords, socials (GitHub org `https://github.com/thedevopshub`, maintainer `https://github.com/tungbq`, email `<contact-email>`).
 6. `app/layout.tsx` — fonts, `metadata` (title template, description, keywords, canonical, OpenGraph, Twitter), `viewport` with light/dark `themeColor`, and the three literal DAST `<meta>` elements in `<head>` as shown above. Add GA `G-42PBMZ1BRC` via `next/script` with `strategy="afterInteractive"`.
 7. `app/globals.css` — Tailwind v4 `@import "tailwindcss"` plus `@custom-variant dark`. Token values land in Phase 3; a minimal set is fine here.
 8. `app/page.tsx` — placeholder heading only. Real content is Phase 4.
@@ -87,7 +87,7 @@ Do not collapse the two Probely tags into one — they are separate scanner regi
 ## Success Criteria
 
 - [x] `npm run build` exits 0 and emits `out/index.html`
-- [x] `cat out/CNAME` → `thedevopshub.org`
+- [x] `cat out/CNAME` → `<hub-domain>`
 - [x] Both `probely-verification` metas present as literal `<meta>` tags — verified via `grep -o '<meta name="probely-verification"[^>]*/>'` (2 matches); the literal `grep -c` count as written undercounts because Next emits single-line minified HTML plus a duplicate serialized copy inside the RSC payload script, not because a tag is missing
 - [x] `grep 'insight-app-sec-validation' out/index.html` matches
 - [x] `grep 'G-42PBMZ1BRC' out/index.html` matches
@@ -95,7 +95,7 @@ Do not collapse the two Probely tags into one — they are separate scanner regi
 - [x] No `/about/` or other basePath prefix appears in emitted asset URLs (`grep '/_next/' out/index.html` shows root-relative paths)
 - [x] `npm run lint` clean
 - [ ] Workflow file passes `actionlint` or a dry `workflow_dispatch` run — `actionlint` not installed locally; YAML syntax validated with `python3 -c "import yaml; yaml.safe_load(...)"`; not yet exercised via a real `workflow_dispatch` run (requires pushing to a remote, not done this session)
-- [x] Live `thedevopshub.org` still serves the old page (Pages source not yet flipped) — no push, no Pages setting change made
+- [x] Live `<hub-domain>` still serves the old page (Pages source not yet flipped) — no push, no Pages setting change made
 
 ## Risk Assessment
 

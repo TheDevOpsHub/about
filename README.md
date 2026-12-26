@@ -30,14 +30,12 @@ range of DevOps tools and clouds.
 
 - Owner and maintainer: [@tungbq](https://github.com/tungbq) (Tung Leo)
 - GitHub: [github.com/thedevopshub](https://github.com/thedevopshub)
-- Website: **[thedevopshub.org](https://thedevopshub.org/)**
-- Email: info@thedevopshub.org
+- Website: moving to `hub.tungbq.dev`
 
 ## Projects 🔖
 
-The full, searchable catalog of every project in the Hub, plus guided learning paths through
-them, lives on the site: **[thedevopshub.org/projects](https://thedevopshub.org/projects/)**
-and **[thedevopshub.org/learning-paths](https://thedevopshub.org/learning-paths/)**.
+The site holds a searchable catalog of every project in the Hub, plus guided learning paths
+through them.
 
 `content/projects.ts` in this repo is the canonical project index; this README no longer
 duplicates it, to avoid the two drifting apart.
@@ -47,7 +45,7 @@ Checkout all the repositories at
 
 ## Running this site
 
-This repo is the Next.js source for thedevopshub.org. See
+This repo is the Next.js source for the Hub's website. See
 [`docs/deployment-guide.md`](./docs/deployment-guide.md) for local development, the build
 and deploy pipeline, the GitHub data refresh, and rollback steps.
 

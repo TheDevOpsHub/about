@@ -65,7 +65,7 @@ Group them by category (Cloud / Containers / IaC / CI-CD / Observability / Langu
 4. Gather the ~19 tool SVGs into `public/icons/`, then `tech-stack-section.tsx` — grouped rendering from `content/tech-stack.ts`, every icon with explicit dimensions.
 5. `explore-cta-section.tsx` — org GitHub, all-repos link, follow-the-org prompt, contact email.
 6. Compose in `app/page.tsx` with `RevealOnScroll` around the below-fold sections (**not** the hero — never animate the LCP).
-7. Page-level `metadata` — title, description, canonical `https://thedevopshub.org/`.
+7. Page-level `metadata` — title, description, canonical `https://<hub-domain>/`.
 8. Check at 320 / 768 / 1440 in both themes.
 
 ## Success Criteria

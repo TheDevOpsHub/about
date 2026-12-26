@@ -1,6 +1,6 @@
 # Codebase Summary
 
-Next.js 16 (App Router) + Tailwind v4 static-export site for `thedevopshub.org`. Same
+Next.js 16 (App Router) + Tailwind v4 static-export site for the DevOps Hub website. Same
 patterns as the `dohsites` personal portfolio, org-scoped instead of person-scoped.
 
 ## Routes

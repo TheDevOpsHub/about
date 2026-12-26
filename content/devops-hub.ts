@@ -25,7 +25,4 @@ export const devOpsHub = {
     url: "https://github.com/thedevopshub",
     repositoriesUrl: "https://github.com/orgs/TheDevOpsHub/repositories",
   },
-  contact: {
-    email: "info@thedevopshub.org",
-  },
 } as const;

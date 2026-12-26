@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "TheDevOpsHub | DevOps Learning & Practice Hub",
   description:
     "A central DevOps learning and practical space with documentation, hands-on samples, and demos across the DevOps toolchain and clouds.",
-  url: "https://thedevopshub.org",
+  url: "https://hub.tungbq.dev",
   author: "Tung Leo",
   keywords: [
     "DevOps",
@@ -19,6 +19,5 @@ export const siteConfig = {
   socials: {
     github: "https://github.com/thedevopshub",
     maintainer: "https://github.com/tungbq",
-    email: "info@thedevopshub.org",
   },
 } as const;

@@ -52,7 +52,7 @@ Server component passes the complete project array down; the client component on
 
 ## Implementation Steps
 
-1. `app/projects/page.tsx` — server component; `getAllProjects()`, `getCategories()`, `getLanguages()`, `getTopics()`; page heading + intro; route `metadata` (title, description, canonical `https://thedevopshub.org/projects/`).
+1. `app/projects/page.tsx` — server component; `getAllProjects()`, `getCategories()`, `getLanguages()`, `getTopics()`; page heading + intro; route `metadata` (title, description, canonical `https://<hub-domain>/projects/`).
 2. `project-card.tsx` — the card described above. Language dot color from a small map; unknown languages fall back to a neutral token.
 3. `filter-button-group.tsx` — `role="radiogroup"` with an accessible group label, arrow-key roving tabindex, an "All" option, pressed state visible in both themes (not color-only — use weight/border too).
 4. `search-input.tsx` — `type="search"`, visible or `sr-only` label, ~150ms debounce, clear button.

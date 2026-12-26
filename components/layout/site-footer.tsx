@@ -4,7 +4,6 @@ const SOCIAL_LINKS = [
   { href: devOpsHub.org.url, label: "GitHub" },
   { href: devOpsHub.org.repositoriesUrl, label: "All repositories" },
   { href: devOpsHub.maintainer.url, label: `Maintainer @${devOpsHub.maintainer.handle}` },
-  { href: `mailto:${devOpsHub.contact.email}`, label: devOpsHub.contact.email },
 ];
 
 export function SiteFooter() {
@@ -20,12 +19,12 @@ export function SiteFooter() {
             <a
               key={link.href}
               href={link.href}
-              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-              rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+              target="_blank"
+              rel="noopener noreferrer"
               className="transition-colors hover:text-foreground"
             >
               {link.label}
-              {!link.href.startsWith("mailto:") && <span className="sr-only"> (opens in new tab)</span>}
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
           ))}
         </nav>

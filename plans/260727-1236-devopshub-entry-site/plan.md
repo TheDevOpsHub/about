@@ -1,6 +1,6 @@
 ---
 title: "TheDevOpsHub Entry Site (Next.js Multi-Page Rebuild)"
-description: "Rebuild thedevopshub.org from a single index.html into a beautiful multi-page Next.js entry site with live GitHub data"
+description: "Rebuild <hub-domain> from a single index.html into a beautiful multi-page Next.js entry site with live GitHub data"
 status: in-progress
 priority: P1
 branch: "main"
@@ -16,7 +16,7 @@ source: skill
 
 ## Overview
 
-Replace the single 245-line `index.html` at `thedevopshub.org` with a multi-page Next.js 16 + Tailwind v4 static-export site — the entry point people land on to explore everything under TheDevOpsHub. Same stack and patterns as the personal portfolio at `/mnt/d/CODING/GITHUB/MY-REPO/dohsites`, but org-scoped instead of person-scoped: this site is about the Hub's projects, learning paths, and toolchain.
+Replace the single 245-line `index.html` at `<hub-domain>` with a multi-page Next.js 16 + Tailwind v4 static-export site — the entry point people land on to explore everything under TheDevOpsHub. Same stack and patterns as the personal portfolio at `/mnt/d/CODING/GITHUB/MY-REPO/dohsites`, but org-scoped instead of person-scoped: this site is about the Hub's projects, learning paths, and toolchain.
 
 **Routes:** `/` (landing) · `/projects` (searchable explorer) · `/learning-paths` · `/about`
 
@@ -30,7 +30,7 @@ Replace the single 245-line `index.html` at `thedevopshub.org` with a multi-page
 
 | Asset | Value | Lands where |
 |---|---|---|
-| Custom domain | `thedevopshub.org` | `public/CNAME` → `out/CNAME` |
+| Custom domain | `<hub-domain>` | `public/CNAME` → `out/CNAME` |
 | Google Analytics | `G-42PBMZ1BRC` | `app/layout.tsx` via `next/script` |
 | DAST verification | `insight-app-sec-validation` = `e9cc3fe1-a84b-471b-b390-e195866de170` | literal `<meta>` in layout `<head>` |
 | DAST verification | `probely-verification` = `e168f1ed-0dfc-4d39-85b8-abf60f65c199` **and** `0e4d1090-a5d1-43e2-9db4-10f2d4ce1fe5` (two tags, same name) | literal `<meta>` in layout `<head>` |

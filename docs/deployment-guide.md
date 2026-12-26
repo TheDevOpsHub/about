@@ -81,7 +81,7 @@ gh api repos/TheDevOpsHub/about/pages --jq '{build_type, cname, https_enforced}'
 
 After any merge to `main`, verify against the live domain:
 
-- `https://thedevopshub.org/` and all four routes (`/`, `/projects/`, `/learning-paths/`,
+- `https://hub.tungbq.dev/` and all four routes (`/`, `/projects/`, `/learning-paths/`,
   `/about/`) load over HTTPS with no mixed content
 - `_next/` static assets return 200
 - Google Analytics (`G-42PBMZ1BRC`) registers a pageview
@@ -92,15 +92,14 @@ Quick pass:
 
 ```bash
 for r in "" projects/ learning-paths/ about/ sitemap.xml robots.txt; do
-  echo "$(curl -s -o /dev/null -w '%{http_code}' https://thedevopshub.org/$r)  /$r"
+  echo "$(curl -s -o /dev/null -w '%{http_code}' https://hub.tungbq.dev/$r)  /$r"
 done
-curl -s https://thedevopshub.org/ | grep -cE 'probely-verification|insight-app-sec|G-42PBMZ1BRC'
+curl -s https://hub.tungbq.dev/ | grep -cE 'probely-verification|insight-app-sec|G-42PBMZ1BRC'
 ```
 
-`index.html` and the root `CNAME` are still in the tree as a content fallback. They are
-harmless (the workflow serves `out/`, not the repo root) and can be deleted whenever there
-is confidence in the new site. `public/CNAME` ships in every build, so the custom domain
-does not depend on the root copy.
+`index.html` is still in the tree as a content fallback. It is harmless (the workflow serves
+`out/`, not the repo root) and can be deleted whenever there is confidence in the new site.
+The previous domain is retired: the custom domain for a new one is set in the Pages settings.
 
 ## Rollback
 
