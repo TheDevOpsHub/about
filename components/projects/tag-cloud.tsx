@@ -33,7 +33,7 @@ export function TagCloud({
             type="button"
             aria-pressed={isActive}
             onClick={() => onToggle(option)}
-            className={`rounded-full border border-border px-2 py-0.5 text-xs transition-colors ${
+            className={`rounded-full border border-border px-2 py-0.5 text-xs transition-colors max-sm:min-h-9 max-sm:px-3 ${
               isActive
                 ? "border-accent bg-accent font-semibold text-background"
                 : "font-normal text-muted hover:text-foreground"
@@ -47,7 +47,7 @@ export function TagCloud({
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="rounded-full border border-dashed border-border px-2 py-0.5 text-xs text-muted hover:text-foreground"
+          className="rounded-full border border-dashed border-border px-2 py-0.5 text-xs max-sm:min-h-9 max-sm:px-3 text-muted hover:text-foreground"
         >
           +{hiddenCount} more
         </button>
@@ -56,7 +56,7 @@ export function TagCloud({
         <button
           type="button"
           onClick={() => setShowAll(false)}
-          className="rounded-full border border-dashed border-border px-2 py-0.5 text-xs text-muted hover:text-foreground"
+          className="rounded-full border border-dashed border-border px-2 py-0.5 text-xs max-sm:min-h-9 max-sm:px-3 text-muted hover:text-foreground"
         >
           Show fewer
         </button>

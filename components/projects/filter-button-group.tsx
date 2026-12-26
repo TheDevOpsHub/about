@@ -57,7 +57,7 @@ export function FilterButtonGroup({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(option)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`rounded-full border border-border px-3 py-1 text-xs transition-colors ${
+            className={`rounded-full border border-border px-3 py-1 text-xs transition-colors max-sm:min-h-11 max-sm:px-4 ${
               isActive
                 ? "border-accent bg-accent font-semibold text-background"
                 : "font-normal text-muted hover:text-foreground"

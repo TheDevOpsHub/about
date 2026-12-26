@@ -22,7 +22,7 @@ export function FeaturedProjects() {
           href="/projects"
           className="whitespace-nowrap text-sm font-medium text-accent transition-colors hover:text-accent-2"
         >
-          View all {totalCount} projects &rarr;
+          {`View all ${totalCount} projects →`}
         </Link>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
