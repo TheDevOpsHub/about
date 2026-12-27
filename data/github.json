@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-27",
   "orgProfile": {
     "login": "TheDevOpsHub",
     "name": "TheDevOpsHub",
@@ -11,8 +11,8 @@
       "name": "AWSHub",
       "owner": "tungbq",
       "description": "📚 Collection of AWS Services documentation and learning resources ☁️",
-      "stars": 87,
-      "forks": 20,
+      "stars": 88,
+      "forks": 21,
       "language": "Shell",
       "topics": [
         "aws",
@@ -197,7 +197,7 @@
         "note"
       ],
       "htmlUrl": "https://github.com/tungbq/cmd",
-      "pushedAt": "2026-08-20T07:14:13Z",
+      "pushedAt": "2026-12-26T07:45:18Z",
       "archived": false
     },
     "container-labs": {
@@ -224,8 +224,8 @@
       "name": "devops-basics",
       "owner": "tungbq",
       "description": "🚀 Practical and document place for DevOps toolchain",
-      "stars": 1877,
-      "forks": 215,
+      "stars": 1879,
+      "forks": 216,
       "language": "Shell",
       "topics": [
         "ansible",
@@ -250,7 +250,7 @@
         "terraform"
       ],
       "htmlUrl": "https://github.com/tungbq/devops-basics",
-      "pushedAt": "2026-11-12T05:03:21Z",
+      "pushedAt": "2026-12-26T10:30:09Z",
       "archived": false
     },
     "devops-practice": {
@@ -279,7 +279,7 @@
       "description": "Collection of DevOps projects to level up your DevOps skills",
       "stars": 104,
       "forks": 50,
-      "language": "HCL",
+      "language": "Shell",
       "topics": [
         "aws",
         "azure",
@@ -294,7 +294,7 @@
         "terraform"
       ],
       "htmlUrl": "https://github.com/tungbq/devops-project",
-      "pushedAt": "2026-09-22T23:45:21Z",
+      "pushedAt": "2026-12-27T08:24:53Z",
       "archived": false
     },
     "k8sHub": {
